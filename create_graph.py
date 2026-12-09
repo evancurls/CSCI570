@@ -24,9 +24,9 @@ def load_results(directory):
     return sorted(data)
 
 
-def plot_metric(basic_data, hybrid_data, column, ylabel):
-    plt.figure()
-    for label, data in (("Basic", basic_data), ("Hybrid", hybrid_data)):
+def plot_metric(basic_data, efficient_data, column, ylabel, output_name):
+    figure = plt.figure()
+    for label, data in (("Basic", basic_data), ("Efficient", efficient_data)):
         if data:
             plt.plot(
                 [point[0] for point in data],
@@ -40,15 +40,32 @@ def plot_metric(basic_data, hybrid_data, column, ylabel):
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
+    figure.savefig(RESULTS_DIR / output_name, dpi=200)
+    plt.close(figure)
 
 
 def main():
     basic_data = load_results(RESULTS_DIR / "basic")
-    hybrid_data = load_results(RESULTS_DIR / "hybrid")
+    efficient_data = load_results(RESULTS_DIR / "efficient")
+    if len(basic_data) != 15 or len(efficient_data) != 15:
+        raise ValueError(
+            "expected 15 datapoint results for both basic and efficient programs"
+        )
 
-    plot_metric(basic_data, hybrid_data, 1, "CPU Time (ms)")
-    plot_metric(basic_data, hybrid_data, 2, "Memory Usage (KB)")
-    plt.show()
+    plot_metric(
+        basic_data,
+        efficient_data,
+        1,
+        "CPU Time (ms)",
+        "cpu_v_problem_size_graph.png",
+    )
+    plot_metric(
+        basic_data,
+        efficient_data,
+        2,
+        "Memory Usage (KB)",
+        "memory_v_problem_size_graph.png",
+    )
 
 
 if __name__ == "__main__":

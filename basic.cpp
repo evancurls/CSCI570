@@ -191,7 +191,7 @@ int main(int argc, char *argv[]) {
   double totaltime = seconds * 1000 + microseconds * 1e-3;
 
   vector<string> print = {
-      ans[2], ans[1], ans[0], to_string(totaltime), to_string(totalmemory),
+      ans[2], ans[0], ans[1], to_string(totaltime), to_string(totalmemory),
   };
   int w = write_file(argv[2], print);
   return w;
