@@ -211,9 +211,12 @@ string reverse_string(const string &s) {
 }
 
 vector<string> efficient(const vector<string> &s) {
-  // base case of size BASE_CASE
+  // base case of size BASE_CASE, or a small subproblem with at most
+  // BASE_CELLS DP cells: solve it with the basic DP instead of recursing
   int BASE_CASE = 1;
-  if (s[0].size() == BASE_CASE || s[1].size() == BASE_CASE) {
+  long long BASE_CELLS = 16384;
+  if (s[0].size() == BASE_CASE || s[1].size() == BASE_CASE ||
+      (long long)s[0].size() * s[1].size() <= BASE_CELLS) {
     return basic(s);
   }
   // match empty strings with deltas
